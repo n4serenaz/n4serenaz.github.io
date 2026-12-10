@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaGuard AI – CS3081 Project Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-content">
+      <a href="#home" class="logo"><i class="fas fa-droplet"></i> AquaGuard AI</a>
+      <ul class="nav-links">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#demo">Demo</a></li>
+        <li><a href="#findings">Findings</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#links">Links</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">CS3081 Artificial Intelligence · Effat University · Fall 2026</p>
+      <h1>AquaGuard <span class="highlight">AI</span></h1>
+      <p class="tagline">An intelligent agent for water-waste diagnosis</p>
+      <p class="intro">AquaGuard AI reads hourly smart-meter data and flags hidden water leaks.
+        It combines IF–THEN rules with Bayesian probability, so every warning comes with
+        a confidence level and a clear explanation.</p>
+      <div class="hero-buttons">
+        <a href="#demo" class="btn btn-primary">Try the demo</a>
+        <a href="#links" class="btn btn-secondary">Report &amp; code</a>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <i class="fas fa-faucet-drip"></i>
+      <p>Theme: <strong>Intelligent agents under adversarial conditions</strong></p>
+    </div>
+  </section>
+
+  <!-- Overview Section -->
+  <section id="overview">
+    <h2 class="section-title">Project Overview</h2>
+    <div class="cards">
+      <div class="card">
+        <i class="fas fa-circle-question"></i>
+        <h3>The problem</h3>
+        <p>A higher water bill does not tell you <em>why</em> use went up. A hidden leak can
+          look just like normal use, and when several apartments share one meter, you cannot
+          tell which apartment is leaking.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-brain"></i>
+        <h3>Our approach</h3>
+        <p>A knowledge-based agent: a <strong>rule engine</strong> (forward chaining) explains
+          each decision, and a small <strong>Bayesian network</strong> gives the probability of
+          a leak instead of a yes/no alarm.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-shield-halved"></i>
+        <h3>Adversarial challenge</h3>
+        <p><strong>Deceptive signals</strong> (watering plants or filling a tank looks like a
+          leak), <strong>noisy or missing readings</strong>, and <strong>incomplete knowledge</strong>
+          (one shared meter for many apartments).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works Section -->
+  <section id="how" class="alt">
+    <h2 class="section-title">How It Works</h2>
+    <figure class="diagram">
+      <img src="images/architecture.png" alt="AquaGuard AI architecture: meter readings, evidence extraction, rule engine and Bayesian network, decision, output to the user, and evaluation">
+      <figcaption>Architecture: from meter readings to an explained result, then evaluation.</figcaption>
+    </figure>
+    <div class="steps">
+      <div class="step"><span>1–2</span><p>Hourly readings are checked for gaps and turned into facts, e.g. <em>“overnight flow is above normal”</em>.</p></div>
+      <div class="step"><span>3</span><p>The rule engine and the Bayesian network reason over the same facts in parallel.</p></div>
+      <div class="step"><span>4–5</span><p>The agent gives one result per night: <strong>possible leak</strong>, <strong>no leak found</strong>, or <strong>need more data</strong>, with the rule that fired and a suggested action.</p></div>
+      <div class="step"><span>6</span><p>Results are scored on 50 labeled test cases and compared with a simple fixed night-flow threshold.</p></div>
+    </div>
+  </section>
+
+  <!-- Interactive Demo Section -->
+  <section id="demo">
+    <h2 class="section-title">Interactive Demo</h2>
+    <p class="section-intro">Move the sliders to describe one night of readings and see which rule
+      fires. This demo shows the <strong>rule logic only</strong>; it is an illustration, not real
+      test results.</p>
+    <div class="demo">
+      <div class="controls">
+        <label>Overnight minimum flow (L/h)
+          <input type="range" id="flow" min="0" max="30" value="2">
+          <output id="flowOut">2</output>
+        </label>
+        <label>Building's normal overnight level (L/h)
+          <input type="range" id="normal" min="0" max="30" value="5">
+          <output id="normalOut">5</output>
+        </label>
+        <label>Nights in a row above normal
+          <input type="range" id="nights" min="0" max="7" value="0">
+          <output id="nightsOut">0</output>
+        </label>
+        <label class="check"><input type="checkbox" id="complete" checked> All readings present</label>
+        <label class="check"><input type="checkbox" id="daytime"> Large spike during the day only</label>
+      </div>
+      <div class="result" id="result">
+        <div class="result-label" id="resultLabel">No leak found</div>
+        <p id="resultRule"></p>
+        <p id="resultAction"></p>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Example week of overnight flow</h3>
+      <p class="section-intro small">Illustrative data: the dashed line is the building's normal
+        level. Click a scenario to compare.</p>
+      <div class="chart-buttons">
+        <button class="chip active" data-scenario="normal">Normal week</button>
+        <button class="chip" data-scenario="leak">Hidden leak</button>
+        <button class="chip" data-scenario="irrigation">Watering plants</button>
+      </div>
+      <canvas id="chart" width="720" height="260" aria-label="Bar chart of overnight flow for seven nights"></canvas>
+    </div>
+  </section>
+
+  <!-- Findings Section -->
+  <section id="findings" class="alt">
+    <h2 class="section-title">Key Findings</h2>
+    <p class="section-intro">Testing is in progress. The table shows our proposed targets; we will
+      add the measured results when evaluation is complete.</p>
+    <table class="findings">
+      <thead><tr><th>Measure</th><th>Target</th><th>AquaGuard AI</th><th>Fixed-threshold baseline</th></tr></thead>
+      <tbody>
+        <tr><td>Accuracy on 50 test cases</td><td>≥ 90%</td><td>TBD</td><td>TBD</td></tr>
+        <tr><td>False-alarm rate</td><td>Lower than baseline</td><td>TBD</td><td>TBD</td></tr>
+        <tr><td>Time per result</td><td>≤ 2 s</td><td>TBD</td><td>TBD</td></tr>
+        <tr><td>Warnings with an explanation</td><td>100%</td><td>TBD</td><td>n/a</td></tr>
+      </tbody>
+    </table>
+    <ul class="notes">
+      <li>Data: the Tethys dataset, 91 months of hourly readings from 24 municipal buildings.</li>
+      <li>Leaks are simulated by adding a small constant flow, because the dataset has no labeled leaks.</li>
+      <li>Limitation: with one shared meter, the agent cannot say <em>which</em> apartment is leaking.</li>
+    </ul>
+  </section>
+
+  <!-- Team Section -->
+  <section id="team">
+    <h2 class="section-title">Team</h2>
+    <div class="cards team">
+      <div class="card">
+        <div class="avatar">NA</div>
+        <h3>Nas Acikgoz</h3>
+      </div>
+      <div class="card">
+        <div class="avatar">YS</div>
+        <h3>Yumna Sarajuddin</h3>
+      </div>
+      <div class="card">
+        <div class="avatar">MT</div>
+        <h3>Malaika Tanveer</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- Links Section -->
+  <section id="links" class="alt">
+    <h2 class="section-title">Project Links</h2>
+    <div class="link-row">
+      <a class="link-card" href="https://github.com/n4serenaz/aquaguard-ai" target="_blank" rel="noopener">
+        <i class="fab fa-github"></i><span>Code repository</span>
+      </a>
+      <a class="link-card" href="files/Report_3.pdf" target="_blank" rel="noopener">
+        <i class="fas fa-file-pdf"></i><span>Proposed solution (Report 3)</span>
+      </a>
+      <a class="link-card" href="#" target="_blank" rel="noopener">
+        <i class="fas fa-file-lines"></i><span>Technical report (coming soon)</span>
+      </a>
+      <a class="link-card" href="#" target="_blank" rel="noopener">
+        <i class="fas fa-circle-play"></i><span>Demo video (optional)</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 AquaGuard AI · CS3081 Artificial Intelligence · Effat University</p>
+    <p class="small">Instructor: Dr. Naila Marir</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
